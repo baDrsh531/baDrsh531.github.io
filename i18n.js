@@ -6,7 +6,7 @@
 export const STRINGS = {
   fr: {
     metaTitle: "Badr Sahraoui — AI Software Engineer",
-    nav: { projects: "Projets", skills: "Compétences", about: "À propos", contact: "Contact" },
+    nav: { projects: "Projets", skills: "Compétences", about: "À propos", contact: "Contact", menu: "Menu" },
     hero: {
       role: "AI Software Engineer",
       headline: "Je construis des applications IA qui résolvent de vrais problèmes métier.",
@@ -23,7 +23,18 @@ export const STRINGS = {
       // « code public » est devenu faux dès qu'une carte n'a plus de dépôt
       // ouvert. La phrase dit maintenant ce qui reste vrai quel qu'en soit
       // le nombre.
-      sub: "Ma spécialité : des applications où le LLM fait le travail — du backend au modèle, avec des chiffres mesurés plutôt qu'annoncés.",
+      sub: "Ma spécialité : des applications où le rôle du modèle est délimité et vérifiable — du backend au modèle, avec des chiffres mesurés plutôt qu'annoncés.",
+      // Sommaire en tête de section : une ligne par projet.
+      summaryLabel: "Les cinq projets",
+      summary: {
+        recrutement: "Classe des candidatures avec un score explicable, que le modèle commente sans le fixer",
+        nexus: "Espace de travail agentique local, à l'état de prototype simulé",
+        crew: "Cinq agents de développement, enchaînés par du code et non par une IA",
+        matchiq: "Analyse un match de football et justifie la note de chaque joueur",
+        lighthouse: "Assistant de développement dans VS Code, réparti entre plusieurs IA locales",
+      },
+      zoom: "Agrandir l'image",
+      close: "Fermer",
     },
     skills: {
       kicker: "02 — Stack",
@@ -34,7 +45,7 @@ export const STRINGS = {
       kicker: "03 — Profil",
       title: "À propos",
       paragraphs: [
-        "Je construis des applications où l'IA fait un vrai travail, pas de la démo. Concrètement : brancher des LLM sur des problèmes métier, orchestrer plusieurs agents spécialisés, et servir des modèles en local (OpenAI-compatible via vLLM / llama.cpp).",
+        "Je construis des applications où l'on sait ce que l'IA a fait, et ce qu'elle n'a pas fait. Concrètement : brancher des LLM sur des problèmes métier, orchestrer plusieurs agents spécialisés, et servir des modèles en local (OpenAI-compatible via vLLM / llama.cpp).",
         "Le reste, c'est de l'ingénierie backend Python qui tient la charge : API REST, persistance, authentification, suites de tests. Je travaille de bout en bout — du pipeline de données à l'interface — avec des garde-fous (validation git de chaque changement, tests automatisés), parce qu'un système d'IA ne vaut que si on peut lui faire confiance.",
       ],
     },
@@ -51,7 +62,7 @@ export const STRINGS = {
 
   en: {
     metaTitle: "Badr Sahraoui — AI Software Engineer",
-    nav: { projects: "Projects", skills: "Skills", about: "About", contact: "Contact" },
+    nav: { projects: "Projects", skills: "Skills", about: "About", contact: "Contact", menu: "Menu" },
     hero: {
       role: "AI Software Engineer",
       headline: "I build AI applications that solve real business problems.",
@@ -64,7 +75,18 @@ export const STRINGS = {
     projects: {
       kicker: "01 — AI Projects",
       title: "What I build",
-      sub: "My specialty: applications where the LLM does the work — from backend to model, with numbers that were measured rather than claimed.",
+      sub: "My specialty: applications where the model's role is bounded and can be checked — from backend to model, with numbers that were measured rather than claimed.",
+      // Sommaire en tête de section : une ligne par projet.
+      summaryLabel: "The five projects",
+      summary: {
+        recrutement: "Ranks applications with an explainable score the model comments on but does not set",
+        nexus: "Local agentic workspace, currently a simulated prototype",
+        crew: "Five development agents, chained by code rather than by an AI",
+        matchiq: "Analyses a football match and justifies each player's rating",
+        lighthouse: "Development assistant in VS Code, split across several local AIs",
+      },
+      zoom: "Enlarge image",
+      close: "Close",
     },
     skills: {
       kicker: "02 — Stack",
@@ -75,7 +97,7 @@ export const STRINGS = {
       kicker: "03 — Profile",
       title: "About",
       paragraphs: [
-        "I build applications where AI does real work, not demos. Concretely: connecting LLMs to business problems, orchestrating several specialized agents, and serving models locally (OpenAI-compatible via vLLM / llama.cpp).",
+        "I build applications where you can tell what the AI did, and what it did not. Concretely: connecting LLMs to business problems, orchestrating several specialized agents, and serving models locally (OpenAI-compatible via vLLM / llama.cpp).",
         "The rest is Python backend engineering that holds up under load: REST APIs, persistence, authentication, test suites. I work end to end — from the data pipeline to the interface — with guardrails (git review of every change, automated tests), because an AI system is only worth as much as the trust you can place in it.",
       ],
     },

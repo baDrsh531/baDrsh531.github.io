@@ -21,14 +21,15 @@ npm run preview  # sert dist/ localement
 
 ## Ajouter un projet
 
-1. Copie `ProjectCard.jsx` (ex. `ProjectCardATMView.jsx`) et adapte l'objet
-   `project` en tête du fichier.
+1. Crée `<nom>Project.js` à la racine, sur le modèle d'un projet existant : un
+   objet bilingue (`fr`, `en`) avec les textes, les chiffres et les captures.
 2. Place ses captures dans `public/screenshots/`.
-3. Importe la nouvelle carte dans `App.jsx` et ajoute-la dans `<main>`.
+3. Ajoute le projet à la liste `PROJECTS` de `App.jsx`, et sa ligne de sommaire
+   dans `i18n.js` (`projects.summary`), dans les deux langues.
 
-Le composant `ProjectCard` est autonome et réutilisable : seul son objet
-`project` change d'un projet à l'autre. Palette et thème (clair/sombre) se
-pilotent via les variables CSS `--pc-*` documentées dans le fichier.
+`ProjectCard.jsx` est partagé par tous les projets : seules les données changent.
+Palette et thème (clair / sombre) se pilotent via les variables CSS `--pc-*`
+documentées dans le fichier.
 
 ## Déploiement
 

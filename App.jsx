@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import ProjectCard from "./ProjectCard.jsx";
+import ImageZoom from "./ImageZoom.jsx";
 import { matchiqProject } from "./matchiqProject.js";
 import { lighthouseProject } from "./lighthouseProject.js";
 import { recruitmentProject } from "./recruitmentProject.js";
@@ -13,6 +14,18 @@ import { STRINGS, SKILLS } from "./i18n.js";
  * lighthouseProject.js (bilingues). ProjectCard.jsx n'est jamais modifié :
  * on lui passe les données via la prop `data`.
  */
+
+// Ordre d'affichage. Crew et Lighthouse répondent à la même question de deux
+// façons opposées et se citent mutuellement ; MatchIQ entre les deux évite
+// qu'ils se lisent comme un doublon, et garde exacts les renvois « plus bas » /
+// « plus haut ».
+const PROJECTS = [
+  { id: "recrutement", data: recruitmentProject },
+  { id: "nexus", data: nexusProject },
+  { id: "crew", data: crewProject },
+  { id: "matchiq", data: matchiqProject },
+  { id: "lighthouse", data: lighthouseProject },
+];
 
 // ─── IDENTITÉ & LIENS (indépendants de la langue) ───────────────────────────
 const OWNER = {
@@ -79,12 +92,21 @@ function ArrowIcon() {
 // ─── APP ────────────────────────────────────────────────────────────────────
 export default function App() {
   const [lang, setLang] = useState(getInitialLang);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     try { localStorage.setItem("lang", lang); } catch (_) { /* ignore */ }
     document.title = STRINGS[lang].metaTitle;
   }, [lang]);
+
+  // Menu du téléphone : Échap le referme, comme on s'y attend au clavier.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   const t = STRINGS[lang];
   const skills = SKILLS[lang];
@@ -101,7 +123,10 @@ export default function App() {
             {OWNER.name}<span className="nav-brand-dot">.</span>
           </a>
           <div className="nav-right">
-            <nav className="nav-links" aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"}>
+            <button type="button" className="nav-toggle" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen((o) => !o)}>
+              {t.nav.menu}
+            </button>
+            <nav id="nav-links" className={menuOpen ? "nav-links open" : "nav-links"} onClick={() => setMenuOpen(false)} aria-label={lang === "fr" ? "Navigation principale" : "Main navigation"}>
               <a href="#projets">{t.nav.projects}</a>
               <a href="#competences">{t.nav.skills}</a>
               <a href="#apropos">{t.nav.about}</a>
@@ -152,17 +177,25 @@ export default function App() {
             <h2 className="section-title" id="projets-h">{t.projects.title}</h2>
             <p className="section-sub">{t.projects.sub}</p>
           </div>
-          <div className="projects">
-            <ProjectCard data={recruitmentProject[lang]} />
-            <ProjectCard data={nexusProject[lang]} />
-            {/* Crew et Lighthouse répondent à la même question de deux façons
-                opposées et se citent mutuellement ; MatchIQ entre les deux
-                évite qu'ils se lisent comme un doublon, et garde l'ordre des
-                renvois « plus bas » / « plus haut » exact. */}
-            <ProjectCard data={crewProject[lang]} />
-            <ProjectCard data={matchiqProject[lang]} />
-            <ProjectCard data={lighthouseProject[lang]} />
-          </div>
+          <nav className="summary" aria-label={t.projects.summaryLabel}>
+            <ul>
+              {PROJECTS.map(({ id, data }) => (
+                <li key={id}>
+                  <a href={`#projet-${id}`}>
+                    <span className="summary-name">{data[lang].name}</span>
+                    <span className="summary-line">{t.projects.summary[id]}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ImageZoom className="projects" lang={lang} zoomLabel={t.projects.zoom} closeLabel={t.projects.close}>
+            {PROJECTS.map(({ id, data }) => (
+              <div key={id} id={`projet-${id}`}>
+                <ProjectCard data={data[lang]} />
+              </div>
+            ))}
+          </ImageZoom>
         </section>
 
         {/* ── COMPÉTENCES ── */}
