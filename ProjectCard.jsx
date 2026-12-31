@@ -6,7 +6,7 @@
  * globale si tu affiches plusieurs cartes sur la même page (évite la
  * duplication du <style>).
  *
- * ┌─ POUR UN NOUVEAU PROJET (ATMView, orchestrateur d'agents, …) ────────────┐
+ * ┌─ POUR UN NOUVEAU PROJET ─────────────────────────────────────────────────┐
  * │  Ne touche pas au composant : copie ce fichier, puis remplace UNIQUEMENT  │
  * │  l'objet `project` ci-dessous. Toute la présentation s'adapte au contenu. │
  * └──────────────────────────────────────────────────────────────────────────┘
