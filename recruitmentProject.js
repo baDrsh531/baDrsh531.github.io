@@ -1,8 +1,9 @@
 // ─── DONNÉES DU PROJET : Recrutement.IA (bilingue FR / EN) ──────────────────
 // Passé à <ProjectCard data={...} /> dans App.jsx. Même schéma que l'objet
 // `project` par défaut de ProjectCard.jsx — on ne touche pas au composant.
-// Sélection volontaire : 4 défis, 4 résultats, 6 captures. Le reste est dans le
-// README du projet. Chiffres mesurés : suite de tests (949 tests, 88 % de
+// Sélection volontaire : 4 défis, 4 résultats, 6 captures. Le texte retiré reste
+// dans l'historique git de ce fichier.
+// Chiffres MESURÉS le 2026-07-31 : suite de tests exécutée (667 tests, 84 % de
 // couverture), harnais d'évaluation du classement (nDCG@5 0,995 sur 30 cas
 // annotés) et audit de biais par contrefactuels (ratio d'impact 0,868 → 1,000).
 // Captures dans public/screenshots/ (préfixe recruitment-).
