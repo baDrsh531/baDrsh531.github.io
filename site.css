@@ -285,6 +285,13 @@ body {
   .projects .pc { --pc-faint: #8b95a4; }
 }
 
+/* Sur téléphone, la carte prend la largeur de l'écran au lieu de celle de son
+   contenu : le schéma défile dans son cadre, les colonnes passent l'une sous
+   l'autre. */
+.projects .pc { width: 100%; min-width: 0; }
+.projects .pc-block, .projects .pc-tile, .projects .pc-shot { min-width: 0; }
+.projects .pc-columns { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
+
 /* ── Compétences ── */
 .skills {
   display: grid;
@@ -388,6 +395,8 @@ body {
   /* Nav minimale sur mobile : le brand suffit, le bouton « Voir les projets »
      assure la navigation. Évite tout débordement de la barre. */
   .nav-links { display: none; }
+  /* Le halo dépassait le bord droit et élargissait la page. */
+  .hero::before { max-width: 100vw; }
 }
 @media (max-width: 560px) {
   .hero-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
