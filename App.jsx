@@ -4,6 +4,7 @@ import { matchiqProject } from "./matchiqProject.js";
 import { lighthouseProject } from "./lighthouseProject.js";
 import { recruitmentProject } from "./recruitmentProject.js";
 import { crewProject } from "./crewProject.js";
+import { nexusProject } from "./nexusProject.js";
 import { STRINGS, SKILLS } from "./i18n.js";
 
 /**
@@ -153,6 +154,7 @@ export default function App() {
           </div>
           <div className="projects">
             <ProjectCard data={recruitmentProject[lang]} />
+            <ProjectCard data={nexusProject[lang]} />
             {/* Crew et Lighthouse répondent à la même question de deux façons
                 opposées et se citent mutuellement ; MatchIQ entre les deux
                 évite qu'ils se lisent comme un doublon, et garde l'ordre des
